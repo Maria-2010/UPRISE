@@ -25,7 +25,7 @@ export default function StudyHistory() {
 
   const entries = useMemo(() => {
     const rows = []
-    for (const s of sessions) rows.push({ key: `s-${s.id}`, id: s.id, kind: 'session', date: s.date, subject: s.subject, title: s.topic ? `${s.subject} — ${s.topic}` : s.subject, detail: s.notes, duration: s.duration })
+    for (const s of sessions) rows.push({ key: `s-${s.id}`, id: s.id, kind: 'session', date: s.date, subject: s.subject, topic: s.topic || '', title: s.topic ? `${s.subject} — ${s.topic}` : s.subject, detail: s.notes, duration: s.duration })
     for (const f of focusSessions) if (!f.breakKind) rows.push({ key: `f-${f.id}`, id: f.id, kind: 'focus', date: f.date, subject: f.subject, title: f.subject || 'Focus session', detail: '', duration: f.duration })
     for (const t of tasks) if (t.status === 'completed') rows.push({ key: `t-${t.id}`, id: t.id, kind: 'task', date: t.date, subject: t.subject, title: t.title, detail: t.description, duration: t.duration })
     return rows
@@ -53,9 +53,10 @@ export default function StudyHistory() {
 
   // Daily + weekly summaries from ALL records (not the filtered view).
   const todayISO = toISODate(new Date())
-  const todayMin = entries.filter((e) => e.date === todayISO).reduce((n, e) => n + (e.duration || 0), 0)
+  const studyEntries = entries.filter((e) => e.kind !== 'task')
+  const todayMin = studyEntries.filter((e) => e.date === todayISO).reduce((n, e) => n + (e.duration || 0), 0)
   const weekIsos = rangeDays(7)
-  const weekMin = entries.filter((e) => weekIsos.includes(e.date)).reduce((n, e) => n + (e.duration || 0), 0)
+  const weekMin = studyEntries.filter((e) => weekIsos.includes(e.date)).reduce((n, e) => n + (e.duration || 0), 0)
   const shownMin = filtered.reduce((n, e) => n + (e.duration || 0), 0)
 
   const saveEdit = (form) => {
@@ -177,7 +178,7 @@ export default function StudyHistory() {
 
 function HistoryEditForm({ entry, onSave, onClose }) {
   const [form, setForm] = useState({
-    title: entry.title, subject: entry.subject || '', topic: entry.kind === 'session' ? (entry.detail || '').split(' — ')[0] : '',
+    title: entry.title, subject: entry.subject || '', topic: entry.kind === 'session' ? (entry.topic || '') : '',
     notes: entry.kind === 'session' ? entry.detail : '', date: entry.date || '', duration: entry.duration || 30,
   })
   const [error, setError] = useState('')
