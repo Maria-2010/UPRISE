@@ -90,7 +90,7 @@ function Shell() {
 {view === 'progress' && <MyProgress />}
 {view === 'settings' && <SettingsPage />}
 {!FULL_PAGES.includes(view) && <ComingSoon pageId={view} />}
-
+      </main>
       <nav className="bottom-nav" aria-label="Main">
         {MOBILE_NAV.map((id) => {
           const Icon = ICONS[id]
