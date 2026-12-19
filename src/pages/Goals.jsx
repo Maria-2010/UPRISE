@@ -149,8 +149,9 @@ function GoalCard({ goal, data, onEdit, onDelete, onToggleComplete }) {
   const { value, unit, pct, window: win, complete, overdue } = evaluateGoal(goal, data)
   const metric = METRICS.find((m) => m.id === goal.metric)
   const fmt = (m) => (goal.metric === 'study_time' ? formatDuration(m) : `${m} ${unit}`)
+  const markedComplete = goal.status === 'completed'
   return (
-    <article className={`goal-card ${complete ? 'is-complete' : ''}`}>
+    <article className={`goal-card ${complete || markedComplete ? 'is-complete' : ''}`}>
       <div className="goal-head">
         <div>
           <strong>{goal.title}</strong>
@@ -165,11 +166,11 @@ function GoalCard({ goal, data, onEdit, onDelete, onToggleComplete }) {
       <div className="goal-foot">
         <span>{fmt(value)} of {fmt(goal.target)}</span>
         <span className={`chip ${complete ? 'chip-success' : overdue ? 'chip-danger' : ''}`}>
-          {complete ? 'Achieved' : overdue ? 'Overdue' : `${pct}%`}
+          {complete ? 'Achieved' : markedComplete ? 'Marked complete' : overdue ? 'Overdue' : `${pct}%`}
         </span>
       </div>
       <button type="button" className="link-btn" onClick={() => onToggleComplete(goal)}>
-        <CheckCircle2 size={14} /> {complete ? 'Move back to active' : 'Mark completed'}
+        <CheckCircle2 size={14} /> {markedComplete ? 'Move back to active' : 'Mark completed'}
       </button>
       {goal.notes && <p className="task-desc">{goal.notes}</p>}
     </article>
