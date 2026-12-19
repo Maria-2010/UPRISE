@@ -125,7 +125,13 @@ export default function Dashboard() {
           ) : (
             <ul className="task-mini-list">
               {dailyGoals.slice(0, 4).map((g) => {
-                const value = g.metric === 'study_time' ? todayMin : 0
+                const subject = (g.subject || '').trim().toLowerCase()
+                const matchesSubject = (item) => !subject || (item.subject || '').trim().toLowerCase() === subject
+                const value = g.metric === 'study_time'
+                  ? sessions.filter((s) => s.date === today && matchesSubject(s)).reduce((n, s) => n + (Number(s.duration) || 0), 0) + focusSessions.filter((f) => !f.breakKind && f.date === today && matchesSubject(f)).reduce((n, f) => n + (Number(f.duration) || 0), 0)
+                  : g.metric === 'tasks_completed'
+                    ? tasks.filter((t) => t.date === today && t.status === 'completed' && matchesSubject(t)).length
+                    : focusSessions.filter((f) => !f.breakKind && f.date === today && matchesSubject(f)).length
                 const pct = Math.min(100, Math.round((value / Math.max(1, g.target)) * 100))
                 return (
                   <li key={g.id}>
