@@ -85,6 +85,7 @@ export default function Timetable() {
   const [modalOpen, setModalOpen] = useState(false)
   const [editing, setEditing] = useState(null)
   const [confirmDelete, setConfirmDelete] = useState(null)
+  const [newEntryDay, setNewEntryDay] = useState('Mon')
 
   const byDay = useMemo(() => {
     const map = Object.fromEntries(DAYS.map((d) => [d, []]))
@@ -108,7 +109,7 @@ export default function Timetable() {
           <p className="eyebrow">Timetable</p>
           <h1>Your weekly rhythm</h1>
         </div>
-        <button type="button" className="btn btn-primary" onClick={() => { setEditing(null); setModalOpen(true) }}><Plus size={15} /> Add Block</button>
+        <button type="button" className="btn btn-primary" onClick={() => { setEditing(null); setNewEntryDay('Mon'); setModalOpen(true) }}><Plus size={15} /> Add Block</button>
       </header>
 
       {timetable.length === 0 ? (
@@ -124,7 +125,7 @@ export default function Timetable() {
             <section key={day} className={`panel tt-col ${day === todayName ? 'is-today' : ''}`}>
               <div className="panel-head" style={{ marginBottom: 10 }}>
                 <h2>{day}{day === todayName && <span className="chip chip-success">Today</span>}</h2>
-                <button type="button" className="icon-btn" onClick={() => { setEditing(null); setModalOpen(true) }} aria-label={`Add block on ${day}`}><Plus size={15} /></button>
+                <button type="button" className="icon-btn" onClick={() => { setEditing(null); setNewEntryDay(day); setModalOpen(true) }} aria-label={`Add block on ${day}`}><Plus size={15} /></button>
               </div>
               {byDay[day].length === 0 ? (
                 <p className="settings-hint">Nothing scheduled.</p>
@@ -157,7 +158,7 @@ export default function Timetable() {
 
       {modalOpen && (
         <EntryForm
-          initial={editing ? { ...editing } : { ...empty }}
+          initial={editing ? { ...editing } : { ...empty, day: newEntryDay }}
           existing={timetable}
           onClose={() => { setModalOpen(false); setEditing(null) }}
           onSubmit={save}
