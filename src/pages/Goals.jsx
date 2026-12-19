@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react'
 import { CheckCircle2, Pencil, Plus, Target, Trash2 } from 'lucide-react'
 import { useAppState } from '../lib/AppState'
 import { formatDate, formatDuration, toISODate, todayISO } from '../lib/dates'
-import { minutesInRange } from '../lib/stats'
+import { allSubjects, minutesInRange } from '../lib/stats'
 import { EmptyState, ErrorNote, Modal } from '../components/ui'
 
 const PERIODS = ['daily', 'weekly', 'monthly', 'custom']
@@ -19,6 +19,7 @@ const SUGGESTIONS = [
 ]
 
 const empty = { title: '', metric: 'study_time', target: 60, period: 'daily', subject: '', startDate: todayISO(), deadline: '', notes: '' }
+const nowISO = () => new Date().toISOString()
 
 function goalWindow(goal, today = new Date()) {
   if (goal.period === 'daily') {
