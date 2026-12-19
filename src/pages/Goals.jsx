@@ -61,7 +61,9 @@ export function evaluateGoal(goal, data) {
   }
   const target = Math.max(1, Number(goal.target) || 1)
   const pct = Math.min(100, Math.round((value / target) * 100))
-  return { value, unit, pct, window: win, complete: value >= target, overdue: goal.period === 'custom' && goal.deadline && goal.deadline < toISODate(new Date()) && !complete }
+  const complete = value >= target
+  const overdue = goal.period === 'custom' && Boolean(goal.deadline) && goal.deadline < toISODate(new Date()) && !complete
+  return { value, unit, pct, window: win, complete, overdue }
 }
 
 function GoalForm({ initial, onClose, onSubmit }) {
