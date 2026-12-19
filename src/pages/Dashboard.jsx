@@ -45,14 +45,14 @@ export default function Dashboard() {
     .slice(0, 5)
 
   const todayMin = minutesOn(sessions, today) + focusSessions.filter((f) => !f.breakKind && f.date === today).reduce((n, f) => n + f.duration, 0)
-  const streak = computeStreak(sessions)
+  const streak = computeStreak([...sessions, ...focusSessions.filter((f) => !f.breakKind)])
 
   const weekIsos = rangeDays(7)
   const weekDays = weekIsos.map((iso) => {
     const d = new Date(iso)
     return {
       label: d.toLocaleDateString(undefined, { weekday: 'narrow' }),
-      minutes: minutesOn(sessions, iso),
+      minutes: minutesOn(sessions, iso) + focusSessions.filter((f) => !f.breakKind && f.date === iso).reduce((n, f) => n + (Number(f.duration) || 0), 0),
     }
   })
   const weekMax = Math.max(30, ...weekDays.map((d) => d.minutes))
@@ -94,7 +94,7 @@ export default function Dashboard() {
             <h2>Weekly study overview</h2>
             <span className="panel-hint">Actual minutes, last 7 days</span>
           </div>
-          {sessions.length === 0 ? (
+          {sessions.length === 0 && focusSessions.filter((f) => !f.breakKind).length === 0 ? (
             <EmptyState
               icon={BarChart3}
               title="Nothing to chart yet"
