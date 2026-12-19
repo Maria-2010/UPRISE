@@ -6,6 +6,12 @@ import { NAV_ITEMS } from './lib/navigation'
 import Welcome from './pages/Welcome'
 import Dashboard from './pages/Dashboard'
 import Planner from './pages/Planner'
+import StudySessions from './pages/StudySessions'
+import Goals from './pages/Goals'
+import Timetable from './pages/Timetable'
+import StudyHistory from './pages/StudyHistory'
+import FocusMode from './pages/FocusMode'
+import MyProgress from './pages/MyProgress'
 import SettingsPage from './pages/Settings'
 import ComingSoon from './pages/ComingSoon'
 
@@ -20,7 +26,17 @@ const ICONS = {
   progress: TrendingUp,
   settings: SettingsIcon,
 }
-const FULL_PAGES = ['dashboard', 'planner', 'settings']
+const FULL_PAGES = [
+  'dashboard',
+  'planner',
+  'sessions',
+  'goals',
+  'timetable',
+  'history',
+  'focus',
+  'progress',
+  'settings',
+]
 const MOBILE_NAV = ['dashboard', 'planner', 'focus', 'progress', 'settings']
 
 function NavItems({ current, onNavigate }) {
@@ -65,10 +81,15 @@ function Shell() {
 
       <main className="main">
         {view === 'dashboard' && <Dashboard />}
-        {view === 'planner' && <Planner />}
-        {view === 'settings' && <SettingsPage />}
-        {!FULL_PAGES.includes(view) && <ComingSoon pageId={view} />}
-      </main>
+{view === 'planner' && <Planner />}
+{view === 'sessions' && <StudySessions />}
+{view === 'goals' && <Goals />}
+{view === 'timetable' && <Timetable />}
+{view === 'history' && <StudyHistory />}
+{view === 'focus' && <FocusMode />}
+{view === 'progress' && <MyProgress />}
+{view === 'settings' && <SettingsPage />}
+{!FULL_PAGES.includes(view) && <ComingSoon pageId={view} />}
 
       <nav className="bottom-nav" aria-label="Main">
         {MOBILE_NAV.map((id) => {
