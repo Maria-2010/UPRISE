@@ -12,7 +12,7 @@ function LiveTimer({ onClose, subjects, defaultSubject }) {
   const { sessions, setSessions } = useAppState()
   // Elapsed is derived from an absolute start timestamp, so a re-render
   // or background tab can never accumulate wrong time.
-  const [startAt] = useState(() => Date.now())
+  const [startAt, setStartAt] = useState(() => Date.now())
   const [elapsed, setElapsed] = useState(0)
   const [paused, setPaused] = useState(false)
   const [pausedAt, setPausedAt] = useState(null)
@@ -73,7 +73,7 @@ function LiveTimer({ onClose, subjects, defaultSubject }) {
         <div className="form-actions">
           {!paused
             ? <button type="button" className="btn btn-ghost" onClick={() => { setPaused(true); setPausedAt(Date.now()) }}>Pause</button>
-            : <button type="button" className="btn btn-ghost" onClick={() => setPaused(false)}>Resume</button>}
+            : <button type="button" className="btn btn-ghost" onClick={() => { if (pausedAt !== null) setStartAt((t) => t + Date.now() - pausedAt); setPausedAt(null); setPaused(false) }}>Resume</button>}
           <button type="button" className="btn btn-ghost" onClick={onClose}>Discard</button>
           <button type="button" className="btn btn-primary" onClick={finish}><Square size={15} /> Finish</button>
         </div>
