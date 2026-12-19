@@ -6,6 +6,7 @@ import { allSubjects } from '../lib/stats'
 import { EmptyState, ErrorNote, Modal } from '../components/ui'
 
 const emptyLog = { subject: '', topic: '', notes: '', date: todayISO(), duration: 30 }
+const nowISO = () => new Date().toISOString()
 
 function LiveTimer({ onClose, subjects, defaultSubject }) {
   const { sessions, setSessions } = useAppState()
